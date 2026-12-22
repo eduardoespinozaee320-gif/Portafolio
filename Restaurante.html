@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Caracas | Menú Digital</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .btn-volver {
+            display: inline-block;
+            color: #ff9800;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .header-restaurante {
+            text-align: center;
+            padding: 30px 15px;
+            background-color: #1e1e1e;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #ff9800;
+        }
+        .header-restaurante h1 {
+            color: #ff9800;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .menu-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .plato {
+            background-color: #1e1e1e;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .plato img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .plato h3 {
+            margin: 15px 15px 5px;
+            font-size: 20px;
+        }
+        .plato p {
+            color: #b0b0b0;
+            font-size: 14px;
+            padding: 0 15px;
+        }
+        .precio {
+            color: #ff9800;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .btn-pedir {
+            display: inline-block;
+            background-color: #ff9800;
+            color: #121212;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-volver">← Volver al Portafolio de Eduardo.dev</a>
+
+    <header class="header-restaurante">
+        <h1>🍔 Burger Caracas</h1>
+        <p>Las mejores hamburguesas a la parrilla • Delivery en toda la ciudad</p>
+    </header>
+
+    <div class="menu-grid">
+        <div class="plato">
+            <img src="https://images.pexels.com/photos/31228743/pexels-photo-31228743.jpeg" alt="Hamburguesa">
+            <h3>Doble Carne Especial</h3>
+            <p>Doble carne de res, queso cheddar fundido, tocineta y salsa de la casa.</p>
+            <div class="precio">$8.50</div>
+            <button class="btn-pedir btn-agregar" data-nombre="Doble Carne Especial" data-precio="8.50">
+    + Agregar al Pedido
+</button>
+
+        </div>
+        <div class="plato">
+            <img src="https://images.pexels.com/photos/8879617/pexels-photo-8879617.jpeg" alt="Refresco bien frio">
+            <h3>Refresco de 1.5lt </h3>
+            <p>Refresco de 1.5lt:Sabores cola negra,kolita,manzanita y uva</p>
+            <div class="precio">$2.00</div>
+            <button class="btn-pedir btn-agregar" data-nombre="Refresco" data-precio="2.00">
+    + Agregar al Pedido
+</button>
+
+    </div>
+    <div class="plato">
+            <img src="https://images.pexels.com/photos/12946719/pexels-photo-12946719.jpeg" alt="Papas Fritas">
+            <h3>Ración de Papas Full</h3>
+            <p>Papas crujientes bañadas en queso cheddar líquido y trocitos de tocineta.</p>
+            <div class="precio">$4.00</div>
+            <button class="btn-pedir btn-agregar" data-nombre="Papas fritas" data-precio="4.00">
+    + Agregar al Pedido
+</button>
+
+        </div>
+    </div>
+    <div class="header-restaurante" style="max-width: 400px; margin: 30px auto;">
+    <h3>🛒 Tu Pedido Actual</h3>
+    <p id="lista-pedido">Aún no has agregado platos.</p>
+    <div class="precio">Total: $<span id="total-pedido">0.00</span></div>
+    <a id="enviar-pedido-wa" href="#" target="_blank" class="btn-pedir">Enviar Pedido por WhatsApp</a>
+    <button id="vaciar-carrito" style="background: transparent; color: #b0b0b0; border: 1px solid #b0b0b0; padding: 8px 16px; border-radius: 8px; margin-top: 10px; cursor: pointer;">
+    Vaciar Pedido
+</button>
+
+</div>
+
+<script>
+    const botonesAgregar = document.querySelectorAll('.btn-agregar');
+    const textoLista = document.querySelector('#lista-pedido');
+    const textoTotal = document.querySelector('#total-pedido');
+    const btnEnviarWa = document.querySelector('#enviar-pedido-wa');
+
+    let carrito = [];
+    let totalCuenta = 0;
+
+    botonesAgregar.forEach((boton) => {
+        boton.addEventListener('click', () => {
+            const nombre = boton.getAttribute('data-nombre');
+            const precio = Number(boton.getAttribute('data-precio'));
+
+            carrito.push(`${nombre} ($${precio.toFixed(2)})`);
+            totalCuenta += precio;
+
+            textoLista.textContent = carrito.join(' • ');
+            textoTotal.textContent = totalCuenta.toFixed(2);
+        });
+    });
+
+    btnEnviarWa.addEventListener('click', (e) => {
+        if (carrito.length === 0) {
+            e.preventDefault();
+            alert("Agrega al menos un producto antes de enviar el pedido.");
+            return;
+        }
+        const mensaje = `Hola Burger Caracas, quiero pedir:\n- ${carrito.join('\n- ')}\nTotal a pagar: $${totalCuenta.toFixed(2)}`;
+        btnEnviarWa.href = "https://wa.me/584241783464?text=" + encodeURIComponent(mensaje);
+    });
+    document.querySelector('#vaciar-carrito').addEventListener('click', () => {
+    carrito = [];
+    totalCuenta = 0;
+    textoLista.textContent = "Aún no has agregado platos.";
+    textoTotal.textContent = "0.00";
+});
+
+</script>
+
+
+</body>
+</html>
