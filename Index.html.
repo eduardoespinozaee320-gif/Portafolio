@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio Web</title>
+    <link rel="preconnect" href="https://googleapis.com">
+           <link rel="preconnect" href="https://gstatic.com" crossorigin>
+           <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+            rel="stylesheet">
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #112240;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            
+        }
+        .navbar .logo {
+            color: #64ffda;
+            font-weight: 700;
+            font-size: 20px;
+            text-decoration: none;
+        }
+        .navbar .enlaces a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            
+        }
+        .navbar .enlaces a:hover {
+          color: #64ffda;
+        }
+        body {
+            background-color: #0a192f;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .contenedor-tarjetas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+         
+        .tarjeta {
+            background-color: #112240;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            box-sizing: border-box;
+        }
+         
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+         
+        h1, h2 {
+            font-size: 24px;
+            color: #64ffda;
+            margin-bottom: 10px;
+        }
+         
+        p {
+            color: #8892b0;
+            line-height: 1.5;
+        }
+         
+        ul {
+            list-style-position: inside;
+            padding: 0;
+            text-align: left;
+            display: inline-block;   
+        }
+         
+        .boton {
+            display: block;
+            background-color: #64ffda;
+            color: #0a192f;
+            padding: 14px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+
+         
+        .boton:hover {
+            background-color: #4cd6b5;
+        }
+        .buscador-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+#caja-nombre {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #233554;
+    background-color: #112240;
+    color: #ffffff;
+    width: 100%;
+    max-width: 320px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+#caja-nombre:focus {
+    border-color: #64ffda;
+}
+
+#boton-saludo {
+    background-color: #64ffda;
+    color: #0a192f;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#boton-saludo:hover {
+    background-color: #4cd6b5;
+    transform: scale(1.03);
+}
+
+#texto-respuesta {
+    text-align: center;
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #ccd6f6;
+}
+
+.tarjeta {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(100, 255, 218, 0.12);
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #233554;
+    color: #8892b0;
+    font-size: 14px;
+}
+
+.footer-logo {
+    color: #64ffda;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+                @media (max-width: 600px){
+                body{
+                    padding: 10px;   
+                }
+                .tarjeta{
+                    padding: 15px;
+                    margin: 10px 0;
+                }
+                h1, h2 {
+                    font-size: 20px;
+                }
+                .boton{
+                    padding: 12px;
+                }
+              }
+                
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <a href="#"class="logo">Eduardo.dev</a>
+        <div class="enlaces">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#cotizar">Cotizar</a>
+           </div>
+           </nav>
+           <div class="buscador-contenedor">
+    <input type="text" id="caja-nombre" placeholder="¿Qué página quieres hacer?">
+    <button id="boton-saludo">Consultar</button>
+    </div>
+<h2 id="texto-respuesta"></h2>
+    <div class="contenedor-tarjetas">
+        <div class="tarjeta">
+            <img src="https://picsum.photos/400/250?random=1" alt="Imagen de proyecto">
+            <h1>Mi Segundo Proyecto</h1>
+            <p>Este trabajo tiene el fin de dominar el diseño web desde cero para crear páginas profesionales.</p>
+            
+            <h2>Mis metas</h2>
+            <ul>
+                <li>Aprender diseño real</li>
+                <li>Crear mi portafolio</li>
+                <li>Conseguir clientes</li>
+                <li>Lograr mi independencia</li>
+            </ul>
+            <a href="#cotizar" class="boton">Cotizar Ahora</a>
+           </div>
+    <div id="proyectos"class="tarjeta">
+        <img src="https://picsum.photos/400/250?random=2" alt="Servicios web">
+        <h2>Mis servicios web</h2>
+        <p>Creación de páginas modernas, rápidas y adaptables a cualquier teléfono o computadora. </p>
+        <ul>
+            <li>diseño profesional</li>
+            <li>botones interactivos</li>
+            <li>lista de tarjetas</li>
+            <li>adaptador a móviles</li>
+        </ul>
+        <a href="restaurante.html" class="boton">Ver Demo Restaurante</a>
+        </div>
+
+    </div>
+    <div id="cotizar"class="tarjeta" style="margin: 30px auto;">
+        <h2>Cotiza tu página web</h2>
+        <p>Selecciona lo que necesitas:</p>
+        
+        <div style="text-align:left; margin: 15px 0;">
+         <label style="display: block; margin-bottom: 10px; ">
+         <input type="checkbox" class="opcion-servicio" value="100">Diseño básico ($100)
+         </label>
+         <label style= "display: block; margin-bottom: 10px;">
+             <input type="checkbox" class="opcion-servicio" value="50">Formulario de Contacto:($50)
+         </label>
+         <label style="display: block; margin-bottom: 10px;">
+             <input type="checkbox"
+class="opcion-servicio" value="150"> Tienda online ($150) 
+         </label>
+         <label style="display: block; margin-bottom: 10px;">
+         <input type="checkbox"
+class="opcion-servicio" value="30"> Mantenimiento mensual ($30)
+         </label>
+         </div> 
+         <h3>Total estimado: $<span id="precio-total">0</span></h3>
+        <a id="btn-whatsapp" href="https://wa.me/584241783464" target="_blank" class="boton">
+    Enviar Cotización por WhatsApp
+</a>
+
+
+    </div>
+    <footer class="footer">
+    <p class="footer-logo">Eduardo.dev</p>
+    <p>Desarrollo Web Profesional • Caracas, Venezuela</p>
+    <p class="copyright">&copy; 2026 Eduardo.dev. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    const miCajita = document.querySelector('#caja-nombre');
+    const miBoton = document.querySelector('#boton-saludo');
+    const miTexto = document.querySelector('#texto-respuesta');
+    
+    miBoton.addEventListener('click', () => {
+        // Guardamos lo que escribió el cliente en minúsculas para que no importen las mayúsculas
+        const pregunta = miCajita.value.toLowerCase();
+
+        if (pregunta.includes("tienda")) {
+            miTexto.textContent = "¡Claro! Una Tienda Online tiene un costo desde $150. Para mayor información contáctanos a nuestro WhatsApp: +58 424-1783464.";
+        } else if (pregunta.includes("formulario")) {
+            miTexto.textContent = "¡Por supuesto! Un Formulario de Contacto cuesta $50. Para más detalles escríbenos al WhatsApp: +58 424-1783464.";
+        } else if (pregunta.includes("diseño") || pregunta.includes("pagina") || pregunta.includes("página")) {
+            miTexto.textContent = "¡Claro! Un Diseño Básico tiene un valor desde $100. Para mayor información contáctanos al WhatsApp: +58 424-1783464.";
+        } else if (pregunta.includes("mantenimiento")){
+            miTexto.textContent = "El mantenimiento mensual cuesta $30.Escríbemos al WhatsApp :+58 424 178 3464 para mas información";
+        }
+         else {
+            miTexto.textContent = "¡Hola! Con gusto te ayudamos con tu proyecto. Para darte un presupuesto exacto, contáctanos a nuestro WhatsApp: +58 424-1783464.";
+        } 
+    });
+
+    const listaCasillas = document.querySelectorAll('.opcion-servicio');
+    const textoTotal = document.querySelector('#precio-total');
+
+    listaCasillas.forEach((unaCasilla) => {
+        unaCasilla.addEventListener('change', () => {
+            let suma = 0;
+
+            listaCasillas.forEach((item) => {
+                if (item.checked) {
+                    suma = suma + Number(item.value);
+                }
+            });
+
+            textoTotal.textContent = suma;
+        });
+    });
+const botonWhatsapp = document.querySelector('#btn-whatsapp');
+
+botonWhatsapp.addEventListener('click', (evento) => {
+    let serviciosElegidos = [];
+    let total = 0;
+
+    // Revisamos cada casilla marcada
+    listaCasillas.forEach((item) => {
+        if (item.checked) {
+            total += Number(item.value);
+            // Obtenemos el texto que está al lado del checkbox
+            const nombreServicio = item.parentElement.textContent.trim();
+            serviciosElegidos.push(nombreServicio);
+        }
+    });
+
+    if (serviciosElegidos.length === 0) {
+        evento.preventDefault(); // Detiene el enlace
+        alert("Por favor, selecciona al menos un servicio para cotizar.");
+        return;
+    }
+
+    const mensaje = `Hola Eduardo, me interesa cotizar una web con:\n- ${serviciosElegidos.join('\n- ')}\nTotal estimado: $${total}`;
+botonWhatsapp.href="https://wa.me/584241783464?text="+encodeURIComponent(mensaje);
+});
+
+    
+</script>
+
+
+</body>
+
+</html>
